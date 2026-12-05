@@ -1,66 +1,105 @@
-# **Potato Disease Classification Using Deep Learning**
-This project implements a deep learning model to classify potato diseases from images of potato leaves. The model is based on Convolutional Neural Networks (CNN), leveraging TensorFlow and Keras to detect and predict various potato leaf diseases.
+# 🥔 Potato Disease Classification Using Deep Learning
 
-## Problem Statement
-Potato farming is one of the most important agricultural practices, but it is often affected by various diseases that reduce crop yields. This project aims to assist farmers in identifying these diseases using deep learning techniques, enabling early detection and preventive measures.
+A deep learning project that classifies potato leaf diseases from images. The model is a Convolutional Neural Network (CNN) built with TensorFlow and Keras.
 
-## Dataset
-The dataset used in this project consists of images of potato leaves affected by various diseases such as Early Blight, Late Blight, and other common potato diseases. The dataset was sourced from (https://www.kaggle.com/datasets/arjuntejaswi/plant-village).
+## 📌 Table of Contents
+- [Problem Statement](#-problem-statement)
+- [Dataset](#-dataset)
+- [Model Architecture](#-model-architecture)
+- [Key Steps](#-key-steps)
+- [Features](#-features)
+- [Project Structure](#-project-structure)
+- [Getting Started](#-getting-started)
+- [Model Evaluation](#-model-evaluation)
+- [Contributing](#-contributing)
+- [License](#-license)
 
-## Dataset Structure:
-- **Healthy:** Images of healthy potato leaves.
-* **Early Blight:** Images of potato leaves affected by Early Blight disease.
-+ **Late Blight:** Images of potato leaves affected by Late Blight disease.
+## 🎯 Problem Statement
 
-## Model Architecture
-The classification model is built using Convolutional Neural Networks (CNN), which are well-suited for image classification tasks. The network architecture is optimized to provide accurate predictions on the potato disease dataset.
+Potato farming is one of the most important agricultural practices, but crop yields are often reduced by disease. This project helps farmers identify potato leaf diseases using deep learning, enabling early detection and preventive action.
 
-## Key Steps:
-- Data Preprocessing: Images are resized, normalized, and augmented to improve model performance.
-* Model Training: A CNN model is trained using TensorFlow/Keras, with multiple layers to extract important features from the images.
-+ Model Evaluation: The model's accuracy and performance are evaluated using test data, and metrics like precision, recall, and F1-score are used to assess classification quality.
+## 📂 Dataset
 
-## Features
-Image Classification of Potato Leaf Diseases using a CNN model.
-Data augmentation techniques (rotation, zoom, flip) applied for model generalization.
-Saved model in .h5 format for easy deployment and inference.
-FastAPI-based backend for deploying the model and making predictions through a web interface (optional).
-How to Use
-Clone the repository:
+The dataset consists of potato leaf images sourced from the [PlantVillage dataset on Kaggle](https://www.kaggle.com/datasets/arjuntejaswi/plant-village).
 
-bash
-Copy
-Edit
+**Classes:**
+
+| Class | Description |
+|-------|-------------|
+| Healthy | Images of healthy potato leaves |
+| Early Blight | Leaves affected by Early Blight |
+| Late Blight | Leaves affected by Late Blight |
+
+## 🧠 Model Architecture
+
+The classifier is a Convolutional Neural Network (CNN), well suited to image classification. The architecture is tuned to give accurate predictions on the potato disease dataset.
+
+## 🔑 Key Steps
+
+1. **Data Preprocessing** – Images are resized, normalized, and augmented to improve model performance.
+2. **Model Training** – A multi-layer CNN is trained with TensorFlow/Keras to extract features from the images.
+3. **Model Evaluation** – Performance is measured on test data using accuracy, precision, recall, and F1-score.
+
+## ✨ Features
+
+- CNN-based image classification of potato leaf diseases
+- Data augmentation (rotation, zoom, flip) for better generalization
+- Model saved in `.h5` format for easy deployment and inference
+- Optional FastAPI backend for serving predictions through a web interface
+
+## 🗂️ Project Structure
+
+```
+Potato-Disease-Classification/
+├── data/             # Dataset files
+├── models/           # Saved model files
+├── notebooks/        # Jupyter notebooks for EDA and model evaluation
+├── src/              # Source code for training and preprocessing
+├── deploy/           # Deployment files (FastAPI)
+├── app.py            # Runs inference and serves predictions
+├── requirements.txt  # Python dependencies
+└── README.md         # Project documentation
+```
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
+```bash
 git clone https://github.com/your-username/Potato-Disease-Classification.git
-Install the required dependencies: Make sure you have Python 3.x installed. Then, create a virtual environment and install the dependencies using:
+cd Potato-Disease-Classification
+```
 
-bash
-Copy
-Edit
+### 2. Install dependencies
+
+Make sure Python 3.x is installed, then create a virtual environment and install the requirements:
+
+```bash
+python -m venv venv
+source venv/bin/activate      # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
-Run the model inference: To make predictions, run the script app.py (or replace with your app's script name):
+```
 
-bash
-Copy
-Edit
+### 3. Run the model
+
+```bash
 python app.py
-This will start the server and allow you to upload images to classify.
+```
 
-Deploy the model (optional): If you want to deploy the model with FastAPI, follow the steps provided in the deploy/ folder to set up the server.
+This starts the server, where you can upload leaf images to classify.
 
-Project Structure
-data/: Contains the dataset files.
-models/: Contains the saved model files.
-notebooks/: Jupyter notebooks for exploratory data analysis (EDA) and model evaluation.
-src/: Source code files for training the model and preprocessing the data.
-app.py: Main script to run model inference and serve predictions.
-requirements.txt: Python dependencies for the project.
-README.md: Project documentation and instructions.
-Model Evaluation
-The model was evaluated on accuracy, precision, recall, and F1-score. Results show that the model achieves an accuracy of over 90% on the test set, making it suitable for deployment in real-world applications.
+### 4. Deploy (optional)
 
-License
-This project is licensed under the MIT License. See the LICENSE file for more details.
+To deploy the model with FastAPI, follow the steps in the `deploy/` folder.
 
-Contributing
-Contributions are welcome! Feel free to fork this repository and submit pull requests for any improvements.
+## 📊 Model Evaluation
+
+The model was evaluated using accuracy, precision, recall, and F1-score. It achieves **over 90% accuracy** on the test set, making it suitable for real-world use.
+
+## 🤝 Contributing
+
+Contributions are welcome! Fork the repository and submit a pull request with your improvements.
+
+## 📄 License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
